@@ -24,3 +24,63 @@ localhost | CHANGED => {
 }
 [ansadmin@ol8vm1 ansible]$
 [ansadmin@ol8vm1 ansible]$
+
+
+
+[ansadmin@ol8vm1 ansible]$ cat  hosts
+
+
+[G1]
+
+ol8vm2
+ol8vm3
+
+
+
+[G2]
+
+192.168.68.90
+localhost
+[ansadmin@ol8vm1 ansible]$ pwd
+/etc/ansible
+
+[ansadmin@ol8vm1 ansible]$ ansible G1 -m yum -a "name='*' security=yes" -b
+[WARNING]: Platform linux on host ol8vm2 is using the discovered Python interpreter at /usr/bin/python3.6, but future installation of
+another Python interpreter could change the meaning of that path. See
+https://docs.ansible.com/ansible/2.10/reference_appendices/interpreter_discovery.html for more information.
+ol8vm2 | CHANGED => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.6"
+    },
+    "changed": true,
+    "msg": "",
+    "rc": 0,
+    "results": [
+        "Installed: nettle-3.4.1-4.el8_3.x86_64",
+        "Installed: gnutls-3.6.14-8.el8_3.x86_64",
+        "Installed: libldb-2.1.3-3.el8_3.x86_64",
+        "Removed: libldb-2.1.3-2.el8.x86_64",
+        "Removed: gnutls-3.6.14-7.el8_3.x86_64",
+        "Removed: nettle-3.4.1-2.el8.x86_64"
+    ]
+}
+[WARNING]: Platform linux on host ol8vm3 is using the discovered Python interpreter at /usr/bin/python3.6, but future installation of
+another Python interpreter could change the meaning of that path. See
+https://docs.ansible.com/ansible/2.10/reference_appendices/interpreter_discovery.html for more information.
+ol8vm3 | CHANGED => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.6"
+    },
+    "changed": true,
+    "msg": "",
+    "rc": 0,
+    "results": [
+        "Installed: gnutls-3.6.14-8.el8_3.x86_64",
+        "Installed: libldb-2.1.3-3.el8_3.x86_64",
+        "Installed: nettle-3.4.1-4.el8_3.x86_64",
+        "Removed: gnutls-3.6.14-7.el8_3.x86_64",
+        "Removed: nettle-3.4.1-2.el8.x86_64",
+        "Removed: libldb-2.1.3-2.el8.x86_64"
+    ]
+}
+[ansadmin@ol8vm1 ansible]$
