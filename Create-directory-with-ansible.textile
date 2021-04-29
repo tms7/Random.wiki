@@ -1,0 +1,68 @@
+bq. ansible all -m file -a "path=/etc/ansible/facts.d state=directory" -b
+
+
+bq. [ansadmin@ol8vm1 ansible]$ ansible all -m file -a "path=/etc/ansible/facts.d state=directory" -b
+
+
+[WARNING]: Platform linux on host ol8vm2 is using the discovered Python interpreter at /usr/bin/python3.6, but future installation of
+another Python interpreter could change the meaning of that path. See
+https://docs.ansible.com/ansible/2.10/reference_appendices/interpreter_discovery.html for more information.
+ol8vm2 | CHANGED => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.6"
+    },
+    "changed": true,
+    "gid": 0,
+    "group": "root",
+    "mode": "0755",
+    "owner": "root",
+    "path": "/etc/ansible/facts.d",
+    "secontext": "unconfined_u:object_r:etc_t:s0",
+    "size": 6,
+    "state": "directory",
+    "uid": 0
+}
+[WARNING]: Platform linux on host ol8vm3 is using the discovered Python interpreter at /usr/bin/python3.6, but future installation of
+another Python interpreter could change the meaning of that path. See
+https://docs.ansible.com/ansible/2.10/reference_appendices/interpreter_discovery.html for more information.
+ol8vm3 | CHANGED => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.6"
+    },
+    "changed": true,
+    "gid": 0,
+    "group": "root",
+    "mode": "0755",
+    "owner": "root",
+    "path": "/etc/ansible/facts.d",
+    "secontext": "unconfined_u:object_r:etc_t:s0",
+    "size": 6,
+    "state": "directory",
+    "uid": 0
+}
+[WARNING]: Platform linux on host localhost is using the discovered Python interpreter at /usr/bin/python3.6, but future installation of
+another Python interpreter could change the meaning of that path. See
+https://docs.ansible.com/ansible/2.10/reference_appendices/interpreter_discovery.html for more information.
+localhost | CHANGED => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.6"
+    },
+    "changed": true,
+    "gid": 0,
+    "group": "root",
+    "mode": "0755",
+    "owner": "root",
+    "path": "/etc/ansible/facts.d",
+    "secontext": "unconfined_u:object_r:etc_t:s0",
+    "size": 6,
+    "state": "directory",
+    "uid": 0
+}
+192.168.68.90 | UNREACHABLE! => {
+    "changed": false,
+    "msg": "Failed to connect to the host via ssh: ssh: connect to host 192.168.68.90 port 22: No route to host",
+    "unreachable": true
+}
+bq. [ansadmin@ol8vm1 ansible]$ ls
+bq. ansible.cfg  facts.d  hosts  hosts_bkp  roles  test.yml
+[ansadmin@ol8vm1 ansible]$
